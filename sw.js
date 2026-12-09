@@ -1,10 +1,11 @@
-const CACHE_NAME = "gsl-app-v9";
+const CACHE_NAME = "gsl-app-v10";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./bundle.js",
   "./firebase-vendor.js",
   "./additions.js",
+  "./feednames.js",
   "./v90.js",
   "./sync.js",
   "./showman.js",
