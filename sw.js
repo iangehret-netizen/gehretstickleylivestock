@@ -1,8 +1,13 @@
-const CACHE_NAME = "gsl-app-v11";
+const CACHE_NAME = "gsl-app-v12";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./bundle.js",
+  "./navbar.js",
+  "./groups.js",
+  "./update.js",
+  "./expage.js",
+  "./sirepick.js",
   "./firebase-vendor.js",
   "./additions.js",
   "./feednames.js",

@@ -335,7 +335,9 @@
         if (window.gscSeasonDone && window.gscSeasonDone(year, s.id)) return;
         if (r.lost) msgs.push("Lost weight this week");
         if (r.adg != null && cur.avg != null && r.adg < cur.avg) msgs.push("Low gain: " + f2(r.adg) + " lb/day vs group " + f2(cur.avg));
-        if (!last) msgs.push("No weigh-in yet");
+        var wOff = window.gscWeighOff && window.gscWeighOff(year, s.id);
+        if (wOff) {}
+        else if (!last) msgs.push("No weigh-in yet");
         else if (daysBetween(last.date, we) >= 10) msgs.push("No weigh-in in " + daysBetween(last.date, we) + " days");
         var tw = num(s.targetWeight), td = s.targetDate;
         if (tw != null && td && last && td > we) {
@@ -954,6 +956,9 @@
   function isEditBtn(b) {
     if (!b || b.tagName !== "BUTTON" || b.__gscViewBtn) return false;
     if (b.closest("#gsc-view-pop, [data-gsc-noview]")) return false;
+    // a ••• menu that already has its own View item gets no second View pill
+    var sib = b.parentElement ? b.parentElement.children : [];
+    for (var j = 0; j < sib.length; j++) if (sib[j] !== b && !sib[j].__gscViewBtn && sib[j].tagName === "BUTTON" && /^\s*view\s*$/i.test(sib[j].textContent || "")) return false;
     if (/rename/i.test(b.title || "")) return false;
     if (b.querySelector("svg.lucide-pencil")) return true;
     return /^\s*edit\s*$/i.test(b.textContent || "");
